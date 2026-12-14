@@ -19,7 +19,8 @@ export function staticServicePages(): Plugin {
       // Reuse the built SPA shell so service pages load the same hashed assets.
       const index = readFileSync(resolve(dir, "index.html"), "utf8");
       const urls = [new URL("/", SITE_ORIGIN).href];
-      for (const { id, title, description } of Object.values(servicePages)) {
+      for (const [slug, { id, title, description }] of Object.entries(servicePages)) {
+        if (slug !== id) throw new Error(`Mismatched service path: ${slug} vs ${id}`);
         const pathname = servicePath(id);
         const url = new URL(pathname, SITE_ORIGIN).href;
         const folder = resolve(dir, `services/${id}`);

@@ -267,7 +267,7 @@ export const servicePages: Record<string, ServicePageConfig> = {
     relatedServices: ["landscape-design", "lawn-care"],
   },
   "walkways-paths": {
-    id: "walkways",
+    id: "walkways-paths",
     title: "Professional Walkway & Path Installation in Durant, OK",
     subtitle: "Elegant Stone & Paver Pathways",
     description:
