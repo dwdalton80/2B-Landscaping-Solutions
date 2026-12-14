@@ -7,10 +7,27 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import { ServiceDetail } from "./pages/ServiceDetail";
+import { getServicePageForPath, servicePath, SITE_ORIGIN } from "./lib/service-pages";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   const [location] = useLocation();
+
+  useEffect(() => {
+    const service = getServicePageForPath(location);
+    const pathname = service ? servicePath(service.id) : location === "/" ? "/" : null;
+    const existing = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+
+    if (!pathname) {
+      existing?.remove();
+      return;
+    }
+
+    const canonical = existing ?? document.createElement("link");
+    canonical.rel = "canonical";
+    canonical.href = new URL(pathname, SITE_ORIGIN).href;
+    if (!existing) document.head.appendChild(canonical);
+  }, [location]);
 
   // Track page views for GA4 on route changes
   useEffect(() => {
