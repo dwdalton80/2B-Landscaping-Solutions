@@ -1,6 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import fs from "node:fs";
+import { staticServicePages } from "./scripts/static-service-pages";
 import path from "node:path";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 
@@ -148,7 +149,7 @@ function vitePluginManusDebugCollector(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), vitePluginManusDebugCollector()];
+const plugins = [react(), tailwindcss(), vitePluginManusDebugCollector(), staticServicePages()];
 
 export default defineConfig({
   plugins,
